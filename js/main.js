@@ -1,138 +1,213 @@
 /**
- * Shaikh Muhammad Rafay — Portfolio Interactions
- * Navbar, Active Section Tracking, Animated Stats & Skills,
- * Case Study Video Player Modal (16:9 + 9:16), and Email Inquiry Builder.
+ * Shaikh Muhammad Rafay — Portfolio Interactions (Shared across all pages)
+ * Scroll progress, sticky navbar, mobile drawer, scroll reveals, counters,
+ * skill bars, copy-email button, safe mailto form, and video lightbox modal.
  */
 
 document.addEventListener("DOMContentLoaded", () => {
+  initScrollProgress();
   initNavbar();
   initActiveNavOnScroll();
+  initScrollReveals();
   initStatCounters();
   initSkillsProgress();
+  initCopyButtons();
   initVideoLightbox();
   initContactForm();
 });
 
-/* --- Navbar Scroll & Mobile Menu --- */
+/* --- Top Scroll Progress Hairline --- */
+function initScrollProgress() {
+  const bar = document.querySelector(".scroll-progress");
+  if (!bar) return;
+
+  const update = () => {
+    const doc = document.documentElement;
+    const max = doc.scrollHeight - doc.clientHeight;
+    const pct = max > 0 ? Math.min(100, Math.max(0, (window.scrollY / max) * 100)) : 0;
+    bar.style.width = `${pct}%`;
+  };
+
+  update();
+  window.addEventListener("scroll", update, { passive: true });
+  window.addEventListener("resize", update, { passive: true });
+}
+
+/* --- Sticky Navbar & Mobile Menu --- */
 function initNavbar() {
   const navbar = document.querySelector(".navbar");
   const mobileToggle = document.querySelector(".mobile-toggle");
   const navLinks = document.querySelector(".nav-links");
 
   const updateScroll = () => {
-    if (window.scrollY > 30) {
-      navbar?.classList.add("scrolled");
-    } else {
-      navbar?.classList.remove("scrolled");
-    }
+    navbar?.classList.toggle("scrolled", window.scrollY > 24);
   };
   updateScroll();
   window.addEventListener("scroll", updateScroll, { passive: true });
 
-  if (mobileToggle && navLinks) {
-    const closeMenu = () => {
-      navLinks.classList.remove("active");
-      mobileToggle.setAttribute("aria-expanded", "false");
-      const icon = mobileToggle.querySelector("i");
-      if (icon) {
-        icon.classList.remove("fa-xmark");
-        icon.classList.add("fa-bars");
-      }
-    };
+  if (!mobileToggle || !navLinks) return;
 
-    mobileToggle.addEventListener("click", () => {
-      const isOpen = navLinks.classList.toggle("active");
-      mobileToggle.setAttribute("aria-expanded", isOpen ? "true" : "false");
-      const icon = mobileToggle.querySelector("i");
-      if (icon) {
-        icon.classList.toggle("fa-bars", !isOpen);
-        icon.classList.toggle("fa-xmark", isOpen);
-      }
-    });
+  const closeMenu = () => {
+    navLinks.classList.remove("active");
+    mobileToggle.setAttribute("aria-expanded", "false");
+    const icon = mobileToggle.querySelector("i");
+    if (icon) {
+      icon.classList.remove("fa-xmark");
+      icon.classList.add("fa-bars");
+    }
+  };
 
-    navLinks.querySelectorAll("a").forEach(link => {
-      link.addEventListener("click", closeMenu);
-    });
-  }
+  mobileToggle.addEventListener("click", () => {
+    const isOpen = navLinks.classList.toggle("active");
+    mobileToggle.setAttribute("aria-expanded", isOpen ? "true" : "false");
+    const icon = mobileToggle.querySelector("i");
+    if (icon) {
+      icon.classList.toggle("fa-bars", !isOpen);
+      icon.classList.toggle("fa-xmark", isOpen);
+    }
+  });
+
+  navLinks.querySelectorAll("a").forEach(link => link.addEventListener("click", closeMenu));
 }
 
-/* --- Active Nav Link on Scroll --- */
+/* --- Active Nav Tracking (Single-page anchor links only) --- */
 function initActiveNavOnScroll() {
   const sections = document.querySelectorAll("section[id]");
-  const navLinks = document.querySelectorAll(".nav-link");
+  const anchorLinks = Array.from(document.querySelectorAll(".nav-link")).filter(l =>
+    (l.getAttribute("href") || "").startsWith("#")
+  );
+  if (!sections.length || !anchorLinks.length) return;
 
-  window.addEventListener("scroll", () => {
+  const update = () => {
     let currentId = "";
-    const scrollPos = window.scrollY + 140;
-
+    const pos = window.scrollY + 150;
     sections.forEach(sec => {
-      const top = sec.offsetTop;
-      const height = sec.offsetHeight;
-      if (scrollPos >= top && scrollPos < top + height) {
-        currentId = sec.getAttribute("id");
+      if (pos >= sec.offsetTop && pos < sec.offsetTop + sec.offsetHeight) {
+        currentId = sec.getAttribute("id") || "";
       }
     });
-
     if (!currentId) return;
-
-    navLinks.forEach(link => {
+    anchorLinks.forEach(link => {
       link.classList.toggle("active", link.getAttribute("href") === `#${currentId}`);
     });
-  }, { passive: true });
+  };
+
+  window.addEventListener("scroll", update, { passive: true });
 }
 
-/* --- Stat Counters Animation --- */
+/* --- Smooth Scroll Reveal (with safe fallback) --- */
+function initScrollReveals() {
+  const els = document.querySelectorAll("[data-reveal]");
+  if (!els.length) return;
+
+  if (!("IntersectionObserver" in window)) {
+    els.forEach(el => el.classList.add("is-visible"));
+    return;
+  }
+
+  const obs = new IntersectionObserver((entries, observer) => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add("is-visible");
+      observer.unobserve(entry.target);
+    });
+  }, { threshold: 0.12, rootMargin: "0px 0px -30px 0px" });
+
+  els.forEach(el => obs.observe(el));
+
+  // Ensure elements already visible or near top never remain hidden.
+  setTimeout(() => {
+    els.forEach(el => {
+      const rect = el.getBoundingClientRect();
+      if (rect.top < window.innerHeight + 60) {
+        el.classList.add("is-visible");
+      }
+    });
+  }, 350);
+}
+
+/* --- Animated Stat Counters --- */
 function initStatCounters() {
   const statNumbers = document.querySelectorAll(".stat-number[data-target]");
   if (!statNumbers.length) return;
 
-  const observer = new IntersectionObserver((entries, obs) => {
+  const obs = new IntersectionObserver((entries, observer) => {
     entries.forEach(entry => {
       if (!entry.isIntersecting) return;
       const el = entry.target;
       const target = parseFloat(el.getAttribute("data-target")) || 0;
-      const duration = 950;
+      const duration = 850;
       const startTime = performance.now();
 
-      function update(currentTime) {
-        const elapsed = currentTime - startTime;
-        const progress = Math.min(elapsed / duration, 1);
-        const ease = 1 - Math.pow(1 - progress, 3);
-        el.textContent = String(Math.round(ease * target));
+      function tick(now) {
+        const progress = Math.min((now - startTime) / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        el.textContent = String(Math.round(eased * target));
         if (progress < 1) {
-          requestAnimationFrame(update);
+          requestAnimationFrame(tick);
         } else {
           el.textContent = String(target);
         }
       }
 
-      requestAnimationFrame(update);
-      obs.unobserve(el);
+      requestAnimationFrame(tick);
+      observer.unobserve(el);
     });
-  }, { threshold: 0.35 });
+  }, { threshold: 0.4 });
 
-  statNumbers.forEach(num => observer.observe(num));
+  statNumbers.forEach(n => obs.observe(n));
 }
 
-/* --- Skills Progress Bars --- */
+/* --- Animated Skill Progress Bars --- */
 function initSkillsProgress() {
-  const skillFills = document.querySelectorAll(".skill-fill[data-level]");
-  if (!skillFills.length) return;
+  const bars = document.querySelectorAll(".skill-fill[data-level]");
+  if (!bars.length) return;
 
-  const observer = new IntersectionObserver((entries, obs) => {
+  const obs = new IntersectionObserver((entries, observer) => {
     entries.forEach(entry => {
       if (!entry.isIntersecting) return;
       const bar = entry.target;
-      const level = bar.getAttribute("data-level") || "0";
-      bar.style.width = `${level}%`;
-      obs.unobserve(bar);
+      bar.style.width = `${bar.getAttribute("data-level") || "0"}%`;
+      observer.unobserve(bar);
     });
   }, { threshold: 0.25 });
 
-  skillFills.forEach(bar => observer.observe(bar));
+  bars.forEach(b => obs.observe(b));
 }
 
-/* --- Case Study Video Player Lightbox --- */
+/* --- One-Click Copy Buttons --- */
+function initCopyButtons() {
+  document.querySelectorAll("[data-copy]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const val = btn.getAttribute("data-copy") || "";
+      if (!val) return;
+      const original = btn.textContent;
+
+      const done = () => {
+        btn.classList.add("copied");
+        btn.textContent = "Copied!";
+        setTimeout(() => {
+          btn.classList.remove("copied");
+          btn.textContent = original;
+        }, 1800);
+      };
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(val).then(done).catch(() => {});
+      } else {
+        const ta = document.createElement("textarea");
+        ta.value = val;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        done();
+      }
+    });
+  });
+}
+
+/* --- Native-Aspect Video Lightbox Modal --- */
 function initVideoLightbox() {
   const modal = document.getElementById("video-lightbox");
   const mediaCol = document.getElementById("lightbox-media-col");
@@ -150,10 +225,12 @@ function initVideoLightbox() {
 
   if (!modal || !videoEl || !cards.length) return;
 
-  let activeGroup = [];
   let activeIndex = 0;
 
-  function renderCard(card, autoplay = true) {
+  function renderVideo(idx, autoplay = true) {
+    const card = cards[idx];
+    if (!card) return;
+
     const src = card.getAttribute("data-src") || "";
     const poster = card.getAttribute("data-poster") || "";
     const aspect = card.getAttribute("data-aspect") || "landscape";
@@ -195,25 +272,18 @@ function initVideoLightbox() {
     }
 
     if (counterEl) {
-      counterEl.textContent = `${activeIndex + 1} / ${activeGroup.length}`;
+      counterEl.textContent = `${idx + 1} / ${cards.length}`;
     }
 
     if (autoplay) {
-      const playPromise = videoEl.play();
-      if (playPromise && typeof playPromise.catch === "function") {
-        playPromise.catch(() => {
-          // Browser may prevent autoplay in rare settings; controls remain visible.
-        });
-      }
+      const p = videoEl.play();
+      if (p && typeof p.catch === "function") p.catch(() => {});
     }
   }
 
-  function openModal(card) {
-    const caseId = card.getAttribute("data-case-id");
-    activeGroup = cards.filter(c => c.getAttribute("data-case-id") === caseId);
-    activeIndex = Math.max(0, activeGroup.indexOf(card));
-
-    renderCard(activeGroup[activeIndex], true);
+  function openModal(idx) {
+    activeIndex = idx;
+    renderVideo(activeIndex, true);
     modal.classList.add("active");
     modal.setAttribute("aria-hidden", "false");
     document.body.style.overflow = "hidden";
@@ -229,17 +299,16 @@ function initVideoLightbox() {
   }
 
   function stepVideo(delta) {
-    if (!activeGroup.length) return;
-    activeIndex = (activeIndex + delta + activeGroup.length) % activeGroup.length;
-    renderCard(activeGroup[activeIndex], true);
+    activeIndex = (activeIndex + delta + cards.length) % cards.length;
+    renderVideo(activeIndex, true);
   }
 
-  cards.forEach(card => {
-    card.addEventListener("click", () => openModal(card));
+  cards.forEach((card, idx) => {
+    card.addEventListener("click", () => openModal(idx));
     card.addEventListener("keydown", e => {
       if (e.key === "Enter" || e.key === " ") {
         e.preventDefault();
-        openModal(card);
+        openModal(idx);
       }
     });
   });
@@ -247,7 +316,6 @@ function initVideoLightbox() {
   closeBtn?.addEventListener("click", closeModal);
   prevBtn?.addEventListener("click", () => stepVideo(-1));
   nextBtn?.addEventListener("click", () => stepVideo(1));
-
   modal.addEventListener("click", e => {
     if (e.target === modal) closeModal();
   });
@@ -260,7 +328,7 @@ function initVideoLightbox() {
   });
 }
 
-/* --- Contact Form: Builds Pre-Filled Email Safely (No Fake Backend) --- */
+/* --- Contact Form: Safe Pre-Filled Email Builder --- */
 function initContactForm() {
   const form = document.getElementById("contact-form");
   const feedback = document.getElementById("form-feedback");
@@ -271,11 +339,12 @@ function initContactForm() {
     const name = form.querySelector("#sender-name")?.value.trim() || "";
     const email = form.querySelector("#sender-email")?.value.trim() || "";
     const subjectType = form.querySelector("#project-type")?.value || "Video Editing Inquiry";
+    const timeline = form.querySelector("#project-timeline")?.value || "Flexible";
     const message = form.querySelector("#sender-message")?.value.trim() || "";
 
     const subject = encodeURIComponent(`${subjectType} — ${name}`);
     const body = encodeURIComponent(
-      `Name: ${name}\nEmail: ${email}\nInquiry: ${subjectType}\n\n${message}`
+      `Name: ${name}\nEmail: ${email}\nInquiry Type: ${subjectType}\nTimeline: ${timeline}\n\n${message}`
     );
     const mailtoUrl = `mailto:ARKhan.z4210@gmail.com?subject=${subject}&body=${body}`;
 
@@ -289,7 +358,7 @@ function initContactForm() {
 
     const text = document.createElement("p");
     text.style.marginTop = "0.35rem";
-    text.textContent = "Click below to send this pre-filled message directly to ARKhan.z4210@gmail.com from your email app.";
+    text.textContent = "Click below to open your email app with this message pre-filled for ARKhan.z4210@gmail.com.";
 
     const mailBtn = document.createElement("a");
     mailBtn.href = mailtoUrl;
