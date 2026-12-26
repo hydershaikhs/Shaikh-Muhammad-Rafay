@@ -339,12 +339,11 @@ function initContactForm() {
     const name = form.querySelector("#sender-name")?.value.trim() || "";
     const email = form.querySelector("#sender-email")?.value.trim() || "";
     const subjectType = form.querySelector("#project-type")?.value || "Video Editing Inquiry";
-    const timeline = form.querySelector("#project-timeline")?.value || "Flexible";
     const message = form.querySelector("#sender-message")?.value.trim() || "";
 
     const subject = encodeURIComponent(`${subjectType} — ${name}`);
     const body = encodeURIComponent(
-      `Name: ${name}\nEmail: ${email}\nInquiry Type: ${subjectType}\nTimeline: ${timeline}\n\n${message}`
+      `Name: ${name}\nEmail: ${email}\nInquiry Type: ${subjectType}\n\n${message}`
     );
     const mailtoUrl = `mailto:ARKhan.z4210@gmail.com?subject=${subject}&body=${body}`;
 

@@ -20,7 +20,7 @@
     <div class="glow-orb glow-orb-3"></div>
   </div>
 
-  <!-- Navbar (Clean — no CV button) -->
+  <!-- Navbar: Home → About → Case Studies → Contact (Single Page) -->
   <header class="navbar">
     <div class="container nav-container">
       <a href="#home" class="brand-logo">
@@ -31,14 +31,14 @@
       <nav aria-label="Primary Navigation">
         <ul class="nav-links">
           <li><a href="#home" class="nav-link active">Home</a></li>
-          <li><a href="#case-studies" class="nav-link">Case Studies</a></li>
           <li><a href="#about" class="nav-link">About</a></li>
-          <li><a href="contact.html" class="nav-link">Contact</a></li>
+          <li><a href="#case-studies" class="nav-link">Case Studies</a></li>
+          <li><a href="#contact" class="nav-link">Contact</a></li>
         </ul>
       </nav>
 
       <div class="nav-actions">
-        <a href="contact.html" class="btn btn-primary btn-sm nav-cta-btn">
+        <a href="#contact" class="btn btn-primary btn-sm nav-cta-btn">
           <span>Let's Work</span>
           <i class="fa-solid fa-arrow-right" style="font-size: 0.72rem;"></i>
         </a>
@@ -49,60 +49,44 @@
     </div>
   </header>
 
-  <!-- Hero Section (Clean — no CV button) -->
+  <!-- 1. HOME (#home) -->
   <section class="hero" id="home">
     <div class="container">
-      <div class="hero-grid">
-
-        <div class="hero-content">
-          <div class="hero-greeting hero-anim" style="--delay: 40ms;">
-            <span class="status-dot"></span>
-            <span>Open for Video Editing &amp; Motion Graphics Internship</span>
-          </div>
-
-          <h1 class="hero-title hero-anim" style="--delay: 110ms;">
-            Hi, I'm <span class="gradient-text">Shaikh Muhammad Rafay</span>
-          </h1>
-
-          <div class="hero-tagline hero-anim" style="--delay: 180ms;">
-            Video Editor • Motion Graphics • AI Video Creator
-          </div>
-
-          <p class="hero-bio hero-anim" style="--delay: 240ms;">
-            Self-taught video editor and <strong>BS-IT 2nd Year student at GCUH</strong>, crafting clean storytelling edits, motion graphics, and AI-powered visual promos using <strong>Adobe Premiere Pro</strong> and <strong>Antigravity</strong>.
-          </p>
-
-          <div class="hero-cta-group hero-anim" style="--delay: 300ms;">
-            <a href="#case-studies" class="btn btn-primary">
-              <span>View Case Studies</span>
-              <i class="fa-solid fa-arrow-right"></i>
-            </a>
-            <a href="contact.html" class="btn btn-secondary">
-              <i class="fa-regular fa-paper-plane"></i>
-              <span>Get in Touch</span>
-            </a>
-          </div>
-
-          <div class="hero-meta-strip hero-anim" style="--delay: 360ms;">
-            <span class="meta-pill"><i class="fa-solid fa-film"></i> Adobe Premiere Pro</span>
-            <span class="meta-pill"><i class="fa-solid fa-wand-magic-sparkles"></i> Antigravity AI Video</span>
-            <span class="meta-pill"><i class="fa-solid fa-layer-group"></i> Motion Graphics</span>
-            <span class="meta-pill"><i class="fa-solid fa-location-dot"></i> Hyderabad, Pakistan</span>
-          </div>
+      <div class="hero-centered">
+        <div class="hero-greeting hero-anim" style="--delay: 40ms;">
+          <span class="status-dot"></span>
+          <span>Open for Video Editing &amp; Motion Graphics Internship</span>
         </div>
 
-        <div class="hero-visual hero-anim" style="--delay: 220ms;">
-          <div class="profile-card-wrapper">
-            <div class="profile-image-container">
-              <img src="assets/rafay-portrait.png" alt="Shaikh Muhammad Rafay — Video Editor &amp; Motion Graphics">
-            </div>
-            <div class="hero-photo-tag">
-              <span class="status-indicator-dot"></span>
-              <span>Premiere Pro &amp; AI Video Editor</span>
-            </div>
-          </div>
+        <h1 class="hero-title hero-anim" style="--delay: 110ms;">
+          Hi, I'm <span class="gradient-text">Shaikh Muhammad Rafay</span>
+        </h1>
+
+        <div class="hero-tagline hero-anim" style="--delay: 180ms;">
+          Video Editor • Motion Graphics • AI Video Creator
         </div>
 
+        <p class="hero-bio hero-anim" style="--delay: 240ms;">
+          Self-taught video editor and <strong>BS-IT 2nd Year student at GCUH</strong>, crafting clean storytelling edits, motion graphics, and AI-powered visual promos using <strong>Adobe Premiere Pro</strong> and <strong>Antigravity</strong>.
+        </p>
+
+        <div class="hero-cta-group hero-anim" style="--delay: 300ms;">
+          <a href="#case-studies" class="btn btn-primary">
+            <span>View Case Studies</span>
+            <i class="fa-solid fa-arrow-right"></i>
+          </a>
+          <a href="#contact" class="btn btn-secondary">
+            <i class="fa-regular fa-paper-plane"></i>
+            <span>Get in Touch</span>
+          </a>
+        </div>
+
+        <div class="hero-meta-strip hero-anim" style="--delay: 360ms;">
+          <span class="meta-pill"><i class="fa-solid fa-film"></i> Adobe Premiere Pro</span>
+          <span class="meta-pill"><i class="fa-solid fa-wand-magic-sparkles"></i> Antigravity AI Video</span>
+          <span class="meta-pill"><i class="fa-solid fa-layer-group"></i> Motion Graphics</span>
+          <span class="meta-pill"><i class="fa-solid fa-location-dot"></i> Hyderabad, Pakistan</span>
+        </div>
       </div>
     </div>
   </section>
@@ -145,14 +129,137 @@
     </div>
   </section>
 
-  <!-- Featured Case Studies Section (Exact Reference Card Style!) -->
+  <!-- 2. ABOUT (#about) — Premium 3-Column Center-Portrait Layout (No CV Box) -->
+  <section class="section" id="about">
+    <div class="container container-wide">
+      <div class="section-title-wrap" data-reveal>
+        <span class="section-badge"><i class="fa-solid fa-user-tie"></i> About Me</span>
+        <h2 class="section-title">Crafting Visual Stories With Purpose &amp; Precision</h2>
+        <p class="section-subtitle">
+          A self-taught video editor blending clean timeline storytelling, motion graphics, and modern AI video production.
+        </p>
+      </div>
+
+      <div class="about-centerpiece">
+
+        <!-- Left Column: Story & Academic Profile -->
+        <div class="about-side-card" data-reveal style="--delay: 60ms;">
+          <div class="about-side-eyebrow"><i class="fa-solid fa-quote-left"></i> My Story</div>
+          <h3>Passionate Editor, Ready for Real Teams</h3>
+          <p>
+            I am <strong>Shaikh Muhammad Rafay</strong>, a 2nd-year BS Information Technology student at <strong>Government College University, Hyderabad (GCUH)</strong>, actively seeking a video editing internship.
+          </p>
+          <p>
+            Self-taught through YouTube tutorials and consistent project practice, I focus on turning raw footage and creative ideas into structured, engaging videos — eager to learn fast, take feedback well, and contribute to real client work.
+          </p>
+
+          <div class="about-mini-facts">
+            <div class="mini-fact-row">
+              <div class="mini-fact-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+              <div class="mini-fact-text">
+                <span>Education</span>
+                <strong>BS-IT (2nd Year) • GCU Hyderabad</strong>
+              </div>
+            </div>
+            <div class="mini-fact-row">
+              <div class="mini-fact-icon"><i class="fa-solid fa-clapperboard"></i></div>
+              <div class="mini-fact-text">
+                <span>Experience</span>
+                <strong>Self-Taught Video Editing • Hyderabad</strong>
+              </div>
+            </div>
+            <div class="mini-fact-row">
+              <div class="mini-fact-icon"><i class="fa-solid fa-language"></i></div>
+              <div class="mini-fact-text">
+                <span>Languages</span>
+                <strong>English (Fluent) • Urdu (Native)</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Center Column: Premium Portrait Medallion -->
+        <div class="about-portrait-stage" data-reveal style="--delay: 140ms;">
+          <div class="portrait-orbit">
+            <div class="portrait-medallion">
+              <div class="portrait-medallion-inner">
+                <img src="assets/rafay-portrait.png" alt="Shaikh Muhammad Rafay — Video Editor &amp; Motion Graphics">
+              </div>
+            </div>
+          </div>
+          <div class="portrait-caption-stack">
+            <span class="portrait-status-pill">
+              <span class="status-dot" style="animation: none;"></span>
+              Open for Internship
+            </span>
+            <span class="portrait-meta-line">Premiere Pro • Motion Graphics • AI Video</span>
+          </div>
+        </div>
+
+        <!-- Right Column: Capabilities & Toolkit -->
+        <div class="about-side-card" data-reveal style="--delay: 220ms;">
+          <div class="about-side-eyebrow"><i class="fa-solid fa-sliders"></i> Craft &amp; Skills</div>
+          <h3>What I Bring to Every Edit</h3>
+
+          <div class="about-skills-compact">
+            <div class="compact-skill-row">
+              <div class="compact-skill-head">
+                <span>Adobe Premiere Pro</span>
+                <span>Core Focus</span>
+              </div>
+              <div class="skill-track"><div class="skill-fill" data-level="85"></div></div>
+              <p class="compact-skill-note">Clean cuts, pacing, transitions, B-roll layering, and voiceover sync.</p>
+            </div>
+
+            <div class="compact-skill-row">
+              <div class="compact-skill-head">
+                <span>Motion Graphics</span>
+                <span>Active Skill</span>
+              </div>
+              <div class="skill-track"><div class="skill-fill" data-level="78"></div></div>
+              <p class="compact-skill-note">Animated UI cards, PiP framing, comparison layouts, and callouts.</p>
+            </div>
+
+            <div class="compact-skill-row">
+              <div class="compact-skill-head">
+                <span>Antigravity AI Video</span>
+                <span>Active Skill</span>
+              </div>
+              <div class="skill-track"><div class="skill-fill" data-level="82"></div></div>
+              <p class="compact-skill-note">AI spokesperson promos, product visuals, and concept storytelling.</p>
+            </div>
+
+            <div class="compact-skill-row">
+              <div class="compact-skill-head">
+                <span>Hooks &amp; Retention Flow</span>
+                <span>Growing</span>
+              </div>
+              <div class="skill-track"><div class="skill-fill" data-level="76"></div></div>
+              <p class="compact-skill-note">Structuring 16:9 explainers and 9:16 Reels to hold viewer attention.</p>
+            </div>
+          </div>
+
+          <div class="about-toolkit-strip">
+            <span class="toolkit-chip"><i class="fa-solid fa-film"></i> Premiere Pro</span>
+            <span class="toolkit-chip"><i class="fa-solid fa-wand-magic-sparkles"></i> Antigravity</span>
+            <span class="toolkit-chip"><i class="fa-solid fa-display"></i> 16:9</span>
+            <span class="toolkit-chip"><i class="fa-solid fa-mobile-screen-button"></i> 9:16</span>
+            <span class="toolkit-chip"><i class="fa-solid fa-headphones"></i> SFX</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. CASE STUDIES (#case-studies) — Reference Style Cards -->
   <section class="section section-soft" id="case-studies">
     <div class="container">
       <div class="section-title-wrap" data-reveal>
-        <span class="section-badge"><i class="fa-solid fa-folder-open"></i> Selected Work</span>
+        <span class="section-badge"><i class="fa-solid fa-folder-open"></i> Case Studies</span>
         <h2 class="section-title">Video Editing Case Studies</h2>
         <p class="section-subtitle">
-          Explore two focused case studies covering creator retention storytelling, talking-head motion graphics, and AI-powered commercial promos. Open any card to watch all reels and read the full breakdown.
+          Two focused case studies covering creator retention storytelling, talking-head motion graphics, and AI-powered commercial promos. Open any box to watch all reels and read the full breakdown.
         </p>
       </div>
 
@@ -228,162 +335,119 @@
     </div>
   </section>
 
-  <!-- Professional About Section (CV Download lives cleanly here!) -->
-  <section class="section" id="about">
+  <!-- 4. CONTACT (#contact) — Integrated Single-Page Contact (No Time / Timeline field, CV Email) -->
+  <section class="section" id="contact">
     <div class="container">
       <div class="section-title-wrap" data-reveal>
-        <span class="section-badge"><i class="fa-solid fa-user-tie"></i> About Me</span>
-        <h2 class="section-title">Detail-Driven Editor, Ready to Grow in a Real Team</h2>
+        <span class="section-badge"><i class="fa-regular fa-paper-plane"></i> Contact</span>
+        <h2 class="section-title">Start a Conversation</h2>
         <p class="section-subtitle">
-          Blending self-taught video editing discipline with modern motion graphics and AI video generation workflows.
+          Hiring for a video editing or motion graphics internship, or planning a YouTube / promo video project? Reach out directly below.
         </p>
       </div>
 
-      <div class="about-editorial">
+      <div class="contact-grid">
 
-        <!-- Left: Executive Profile & CV Snapshot -->
-        <div class="about-profile-card" data-reveal style="--delay: 60ms;">
-          <div class="about-role-line">
-            <div>
-              <h3>Shaikh Muhammad Rafay</h3>
-              <span style="font-size: 0.86rem; color: var(--text-muted); font-weight: 500;">BS-IT Student &amp; Aspiring Video Editor</span>
-            </div>
-            <span class="availability-chip">
-              <span class="status-dot" style="animation: none;"></span>
-              Internship Ready
-            </span>
+        <!-- Left: Direct Channels & Quick Copy -->
+        <div class="contact-info-card" data-reveal style="--delay: 60ms;">
+          <div class="contact-card-head">
+            <h3>Direct Channels</h3>
+            <p>Choose the easiest way to connect.</p>
           </div>
 
-          <p>
-            I am a self-taught video editor and <strong>2nd-year BS Information Technology student</strong> at the Department of Information Technology, <strong>Government College University, Hyderabad (GCUH)</strong>. My focus is turning raw footage and creative concepts into clean, structured, engaging videos.
-          </p>
-          <p>
-            Through consistent practice with YouTube learning resources and hands-on editing projects, I build practical work in <strong>Adobe Premiere Pro</strong> for pacing, cuts, and audio flow, alongside <strong>Antigravity</strong> for motion graphics and AI-generated video storytelling. I am eager to contribute to real production teams, take feedback seriously, and sharpen my craft every day.
-          </p>
-
-          <div class="about-bento-grid">
-            <div class="bento-tile">
-              <div class="bento-icon"><i class="fa-solid fa-graduation-cap"></i></div>
-              <span class="bento-label">Education</span>
-              <span class="bento-value">BS-IT (2nd Year, In Progress)<br>GC University, Hyderabad</span>
+          <div class="contact-channel-item">
+            <div class="contact-channel-icon"><i class="fa-solid fa-envelope"></i></div>
+            <div class="contact-channel-text">
+              <span>Email</span>
+              <a href="mailto:ARKhan.z4210@gmail.com">ARKhan.z4210@gmail.com</a>
             </div>
+            <button type="button" class="copy-mini-btn" data-copy="ARKhan.z4210@gmail.com">Copy</button>
+          </div>
 
-            <div class="bento-tile">
-              <div class="bento-icon"><i class="fa-solid fa-clapperboard"></i></div>
-              <span class="bento-label">Experience</span>
-              <span class="bento-value">Self-Taught Video Editing<br>Hyderabad, Sindh</span>
+          <div class="contact-channel-item">
+            <div class="contact-channel-icon"><i class="fa-solid fa-phone"></i></div>
+            <div class="contact-channel-text">
+              <span>Phone</span>
+              <a href="tel:+923111267926">+92 311 1267926</a>
             </div>
+            <button type="button" class="copy-mini-btn" data-copy="+923111267926">Copy</button>
+          </div>
 
-            <div class="bento-tile">
-              <div class="bento-icon"><i class="fa-solid fa-language"></i></div>
-              <span class="bento-label">Languages</span>
-              <span class="bento-value">English — Fluent<br>Urdu — Native</span>
-            </div>
-
-            <div class="bento-tile">
-              <div class="bento-icon"><i class="fa-solid fa-compass"></i></div>
-              <span class="bento-label">Focus &amp; Availability</span>
-              <span class="bento-value">Video Editing &amp; Motion Graphics<br>Open to Internship</span>
+          <div class="contact-channel-item">
+            <div class="contact-channel-icon"><i class="fa-solid fa-location-dot"></i></div>
+            <div class="contact-channel-text">
+              <span>Location</span>
+              <strong>Hyderabad, Sindh, Pakistan</strong>
             </div>
           </div>
 
-          <!-- Tasteful Resume Download tucked inside About only -->
-          <div class="resume-inline-bar">
-            <div>
-              <strong>Curriculum Vitae (PDF)</strong>
-              <span>Full education, skills, tools &amp; references available upon request</span>
+          <div class="contact-channel-item">
+            <div class="contact-channel-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+            <div class="contact-channel-text">
+              <span>Education</span>
+              <strong>BS-IT (2nd Year) • GCU Hyderabad</strong>
             </div>
-            <a href="assets/Shaikh_Muhammad_Rafay_CV.pdf" download="Shaikh_Muhammad_Rafay_CV.pdf" class="btn btn-violet-outline btn-sm">
-              <i class="fa-solid fa-file-arrow-down"></i>
-              <span>Download CV</span>
-            </a>
+          </div>
+
+          <div class="contact-channel-item">
+            <div class="contact-channel-icon"><i class="fa-solid fa-calendar-check"></i></div>
+            <div class="contact-channel-text">
+              <span>Availability</span>
+              <strong>Open to Internship &amp; Projects</strong>
+            </div>
+          </div>
+
+          <div class="response-promise-box">
+            <strong><i class="fa-solid fa-circle-check"></i> References Available</strong>
+            <p>Full academic and editing details, plus references, are available upon request via email.</p>
           </div>
         </div>
 
-        <!-- Right: Core Capabilities & Toolkit -->
-        <div class="skills-stack" data-reveal style="--delay: 140ms;">
-
-          <div class="skill-card">
-            <div class="skill-card-head">
-              <span class="skill-name"><i class="fa-solid fa-film"></i> Video Editing — Adobe Premiere Pro</span>
-              <span class="skill-level-pill">Core Focus</span>
-            </div>
-            <div class="skill-track">
-              <div class="skill-fill" data-level="85"></div>
-            </div>
-            <p class="skill-desc">Timeline organization, crisp cuts, rhythm-based pacing, B-roll layering, transitions, and voiceover-to-visual sync.</p>
+        <!-- Right: Clean Email Composer Form (NO Timeline / Time field) -->
+        <div class="contact-form-card" data-reveal style="--delay: 140ms;">
+          <div class="contact-card-head">
+            <h3>Send an Inquiry</h3>
+            <p>Fill out the details below to prepare a direct email to <strong>ARKhan.z4210@gmail.com</strong>.</p>
           </div>
 
-          <div class="skill-card">
-            <div class="skill-card-head">
-              <span class="skill-name"><i class="fa-solid fa-layer-group"></i> Motion Graphics &amp; Visual Callouts</span>
-              <span class="skill-level-pill">Active Skill</span>
+          <form id="contact-form">
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="sender-name" class="form-label">Your Name <span style="color: var(--violet-600);">*</span></label>
+                <input type="text" id="sender-name" class="form-control" placeholder="e.g. Tariq Khan" required>
+              </div>
+              <div class="form-group">
+                <label for="sender-email" class="form-label">Email Address <span style="color: var(--violet-600);">*</span></label>
+                <input type="email" id="sender-email" class="form-control" placeholder="e.g. tariq@company.com" required>
+              </div>
             </div>
-            <div class="skill-track">
-              <div class="skill-fill" data-level="78"></div>
-            </div>
-            <p class="skill-desc">Animated comparison cards, picture-in-picture framing, floating UI pop-ups, and clean kinetic text overlays.</p>
-          </div>
 
-          <div class="skill-card">
-            <div class="skill-card-head">
-              <span class="skill-name"><i class="fa-solid fa-wand-magic-sparkles"></i> AI Video Generation — Antigravity</span>
-              <span class="skill-level-pill">Active Skill</span>
+            <div class="form-group">
+              <label for="project-type" class="form-label">Inquiry Type</label>
+              <select id="project-type" class="form-control" style="cursor: pointer;">
+                <option value="Video Editing Internship">Video Editing Internship</option>
+                <option value="Motion Graphics Project">Motion Graphics Project</option>
+                <option value="YouTube Video Editing">YouTube Video Editing</option>
+                <option value="Short-Form Reels (9:16)">Short-Form Reels (9:16)</option>
+                <option value="AI Commercial / Promo Video">AI Commercial / Promo Video</option>
+                <option value="Other Inquiry">Other Inquiry</option>
+              </select>
             </div>
-            <div class="skill-track">
-              <div class="skill-fill" data-level="82"></div>
-            </div>
-            <p class="skill-desc">Concept-to-video promos, realistic presenter clips, product showcase sequences, and story-driven visual B-roll.</p>
-          </div>
 
-          <div class="skill-card">
-            <div class="skill-card-head">
-              <span class="skill-name"><i class="fa-solid fa-bullseye"></i> Hooks, Retention &amp; Presentation</span>
-              <span class="skill-level-pill">Growing</span>
+            <div class="form-group">
+              <label for="sender-message" class="form-label">Message / Role Details <span style="color: var(--violet-600);">*</span></label>
+              <textarea id="sender-message" class="form-control" rows="5" placeholder="Tell me about the internship role, team workflow, footage style, or project goals..." required></textarea>
             </div>
-            <div class="skill-track">
-              <div class="skill-fill" data-level="76"></div>
-            </div>
-            <p class="skill-desc">Structuring openings to earn viewer attention across YouTube explainers (16:9) and vertical short-form reels (9:16).</p>
-          </div>
 
-          <div class="toolkit-box">
-            <h4>Primary Tools &amp; Deliverables</h4>
-            <div class="toolkit-chips">
-              <span class="toolkit-chip"><i class="fa-solid fa-film"></i> Adobe Premiere Pro</span>
-              <span class="toolkit-chip"><i class="fa-solid fa-wand-magic-sparkles"></i> Antigravity</span>
-              <span class="toolkit-chip"><i class="fa-solid fa-display"></i> 16:9 YouTube Edits</span>
-              <span class="toolkit-chip"><i class="fa-solid fa-mobile-screen-button"></i> 9:16 Reels</span>
-              <span class="toolkit-chip"><i class="fa-solid fa-bullhorn"></i> Commercial Ads</span>
-              <span class="toolkit-chip"><i class="fa-solid fa-headphones"></i> Audio &amp; SFX Flow</span>
-            </div>
-          </div>
+            <button type="submit" class="btn btn-primary" style="width: 100%;">
+              <i class="fa-solid fa-paper-plane"></i>
+              <span>Prepare Email Message</span>
+            </button>
 
+            <div id="form-feedback" class="form-feedback" role="status" aria-live="polite"></div>
+          </form>
         </div>
 
-      </div>
-    </div>
-  </section>
-
-  <!-- Minimal Collaboration CTA -->
-  <section class="section section-soft">
-    <div class="container">
-      <div class="cta-banner" data-reveal>
-        <span class="section-badge"><i class="fa-solid fa-bolt"></i> Available for Internships &amp; Projects</span>
-        <h2>Let's turn raw ideas into clean, engaging videos.</h2>
-        <p>
-          Looking for a committed video editing and motion graphics intern who learns quickly and respects deadlines? I would love to connect with your team.
-        </p>
-        <div class="cta-btn-row">
-          <a href="contact.html" class="btn btn-primary">
-            <span>Go to Contact Page</span>
-            <i class="fa-solid fa-arrow-right"></i>
-          </a>
-          <a href="mailto:ARKhan.z4210@gmail.com" class="btn btn-secondary">
-            <i class="fa-regular fa-envelope"></i>
-            <span>ARKhan.z4210@gmail.com</span>
-          </a>
-        </div>
       </div>
     </div>
   </section>
@@ -394,17 +458,17 @@
       <div class="footer-top-cta">
         <div>
           <h3>Have a project or internship opportunity?</h3>
-          <p>Reach out directly — I usually respond within a few hours.</p>
+          <p>Reach out directly via email and let's discuss how I can help your team.</p>
         </div>
-        <a href="contact.html" class="btn btn-primary">
-          <span>Start a Conversation</span>
-          <i class="fa-solid fa-arrow-right"></i>
+        <a href="mailto:ARKhan.z4210@gmail.com" class="btn btn-primary">
+          <i class="fa-regular fa-envelope"></i>
+          <span>Email Me Directly</span>
         </a>
       </div>
 
       <div class="footer-grid">
         <div class="footer-brand">
-          <a href="index.html" class="brand-logo">
+          <a href="#home" class="brand-logo">
             <img src="assets/smr-logo.png" alt="SMR Logo" class="brand-logo-img">
             <span>Shaikh Muhammad Rafay</span>
           </a>
@@ -420,10 +484,10 @@
         <div class="footer-col">
           <h4>Explore</h4>
           <ul class="footer-links">
-            <li><a href="index.html#home">Home</a></li>
-            <li><a href="index.html#case-studies">Case Studies</a></li>
-            <li><a href="index.html#about">About Me</a></li>
-            <li><a href="contact.html">Contact</a></li>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#case-studies">Case Studies</a></li>
+            <li><a href="#contact">Contact</a></li>
           </ul>
         </div>
 
@@ -432,8 +496,8 @@
           <ul class="footer-links">
             <li><a href="case-study-retention.html">Creator Retention &amp; Craft</a></li>
             <li><a href="case-study-motion.html">Motion Graphics &amp; AI Ads</a></li>
-            <li><a href="index.html#about">Adobe Premiere Pro</a></li>
-            <li><a href="index.html#about">Antigravity AI Video</a></li>
+            <li><a href="#about">Adobe Premiere Pro</a></li>
+            <li><a href="#about">Antigravity AI Video</a></li>
           </ul>
         </div>
 
