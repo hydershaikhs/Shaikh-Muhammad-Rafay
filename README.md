@@ -1,73 +1,34 @@
-# Abdul Rafay Shaikh - Video Editor & Content Creator Portfolio
+# Shaikh Muhammad Rafay — Video Editor & Motion Graphics Portfolio
 
-Official single-page portfolio for **Abdul Rafay Shaikh** (Shaikh Muhammad Rafay) — Professional Video Editor & Content Creator specializing in Adobe Premiere Pro, YouTube Long-Form Content, Viral 9:16 Reels, and Cinematic Color Grading.
+Live site: [https://shaikhmuhammadrafay.vercel.app](https://shaikhmuhammadrafay.vercel.app)
 
-Styled with a deep Obsidian Navy palette, Royal Indigo & Electric Blue accents derived directly from the design reference.
+Portfolio website for **Shaikh Muhammad Rafay** — BS-IT 2nd Year student at Government College University, Hyderabad (GCUH) and self-taught video editor focused on **Adobe Premiere Pro**, **motion graphics**, and **AI video generation (Antigravity)**.
 
----
+## What's Inside
 
-## 🌟 Sections Included
+- **Hero & Resume Integration**
+  - Direct **Download CV (PDF)** buttons (`assets/Shaikh_Muhammad_Rafay_CV.pdf`) across the navbar, hero, resume snapshot card, CTA banner, contact card, and footer.
+  - Education, skills, toolkit, languages, area of interest, and contact details aligned directly with the CV (`ARKhan.z4210@gmail.com`, `+92 311 1267926`, Hyderabad, Sindh, Pakistan).
+- **Two In-Depth Video Case Studies (6 Playable Videos)**
+  - **Case Study 01 — Creator Retention & Video Editing Craft**
+    1. *The Secret of Best Video Editing* (`16:9`, `0:17`)
+    2. *Why Videos Get Zero Views* (`9:16 Reel`, `0:33`)
+    3. *YouTube Growth Strategy Explainer* (`16:9`, `0:35`)
+  - **Case Study 02 — Motion Graphics, Talking-Head & AI Commercials**
+    1. *Digital Marketing Salary Explainer* (`16:9`, `1:23`)
+    2. *Smartwatch Lifestyle Commercial* (`16:9`, `0:30`)
+    3. *Presentation Stops the Scroll* (`9:16 Reel`, `0:26`)
+- **Responsive Mixed-Aspect Video Modal**
+  - Renders 16:9 widescreen videos and 9:16 vertical reels cleanly in their native aspect ratios with poster thumbnails, keyboard navigation (`Esc`, `←`, `→`), and previous/next switching within each case study.
+- **Optimized Media Assets**
+  - All six showcase videos compressed to web-ready H.264/AAC MP4 with `faststart` (~25.3 MB total) and custom JPEG poster frames under `assets/posters/`.
+- **Direct Email Inquiry Builder**
+  - Contact form prepares a safe pre-filled `mailto:` message addressed to `ARKhan.z4210@gmail.com`.
 
-1. **Header & Navigation:**
-   - Official SMR monogram logo & branding.
-   - Smooth anchor links: `Home`, `About`, `Services`, `Portfolio`, `Contact`.
-   - `Let's Work ->` button.
+## Tech Stack
 
-2. **Hero Section:**
-   - Title: *Hi, I'm Abdul Rafay Shaikh*.
-   - Subtitle: *Turning raw footage into high-retention video stories that hook, engage, and convert.*
-   - CTAs: *View My Work* & *Get In Touch*.
-   - Direct social links: Facebook, Instagram, LinkedIn, WhatsApp, and Email.
-   - Modern profile frame with authentic photo and Premiere Pro badge.
-
-3. **Key Stats Section (Animated Counters):**
-   - `80+` Videos Edited & Produced
-   - `50+` Happy Clients & Creators
-   - `5+` Years of Video Editing Craft
-   - `100%` Audience Retention & Quality
-
-4. **About Story & Skills:**
-   - Creative background in video editing, pacing, and visual storytelling.
-   - **Animated Skill Progress Meters:**
-     - Adobe Premiere Pro (Video Editing & Pacing) - 95%
-     - Cinematic Color Grading & Lumetri Scopes - 88%
-     - Sound Design, SFX & Audio Mixing - 90%
-     - Viral Short-Form Reels & TikToks - 94%
-     - YouTube Long-Form Content Strategy - 92%
-     - Motion Graphics & B-Roll Overlays - 86%
-
-5. **Video Editing Services & Starting Rates:**
-   - **YouTube Video Editing** ($150 / video)
-   - **Short-Form Reels & Shorts** ($60 / reel)
-   - **Color Grading & Sound Design** ($100 / video)
-   - **Full Channel Video Management** ($600 / mo)
-
-6. **Featured Video Editing Projects:**
-   - Tech Explainer Showcase Reel (*Short-Form Reel*)
-   - YouTube Long-Form Masterclass Edit (*Long-Form YouTube*)
-   - Cinematic Commercial Montage (*Commercial Montage*)
-   - Talking Head & Podcast Edit (*Podcast & Interview*)
-   - Viral Reels & Kinetic Captions (*Viral Short*)
-   - Lumetri Color Grading & Scopes (*Color Grading*)
-   - Interactive Lightbox modal for previewing all projects.
-
-7. **Tools & Platforms Marquee:**
-   - Adobe Premiere Pro, Instagram Reels, TikTok Creators, 4K Video Production, Sound Design & SFX, Lumetri Color Grading, Meta Video Ads.
-
-8. **Contact & Socials:**
-   - Interactive message brief form.
-   - WhatsApp direct chat: `+92 311 1267926`
-   - Email: `shaikhabdulrafay815@gmail.com`
-   - Facebook, Instagram, LinkedIn, and WhatsApp profiles.
+Static HTML5, CSS3, and vanilla JavaScript — zero build step required, deployed directly via Vercel.
 
 ---
 
-## 🚀 Live on GitHub Pages
-
-1. Open repository: [hydershaikhs/Shaikh-Muhammad-Rafay](https://github.com/hydershaikhs/Shaikh-Muhammad-Rafay)
-2. Go to **Settings** ➔ **Pages** ➔ select branch `main` ➔ `/ (root)` ➔ click **Save**.
-3. Live Site: `https://hydershaikhs.github.io/Shaikh-Muhammad-Rafay/`
-
----
-
-© 2026 Abdul Rafay Shaikh. All rights reserved.
+© 2026 Shaikh Muhammad Rafay. All rights reserved.
